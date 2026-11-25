@@ -14,11 +14,9 @@
 //! assert!(matches!(expr, TemporalExpr::Date(_)));
 //! ```
 //!
-//! Compile-time arithmetic (§6 of the spec) lives in [`apply`] and
-//! [`apply_chain`]; the Dolfin compiler orchestrates chains of smart literals
-//! and bare duration terms ([`parse_duration`]).
+//! Bare duration terms are parsed by [`parse_duration`]. Temporal arithmetic
+//! (§6 of the spec) is not implemented.
 
-mod arithmetic;
 mod context;
 mod error;
 mod parser;
@@ -26,7 +24,6 @@ mod serial;
 mod timezone;
 mod types;
 
-pub use arithmetic::{apply, apply_chain, Evaluated, Op};
 pub use context::{parse_locale_order, DateField, DateLocale, TemporalContext, Timezone};
 pub use error::TemporalError;
 pub use parser::duration::parse_duration;

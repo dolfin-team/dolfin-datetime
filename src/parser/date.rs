@@ -12,14 +12,6 @@ use crate::types::Date;
 
 const DATE_SEPS: [char; 3] = ['/', '-', '.'];
 
-/// Days in a given (proleptic Gregorian) year/month. `month` must be 1–12.
-pub(crate) fn days_in_month(year: i32, month: u8) -> u8 {
-    match time::Month::try_from(month) {
-        Ok(m) => m.length(year),
-        Err(_) => 0,
-    }
-}
-
 /// Validate (year, month, day) as a real calendar date and build a `Date`.
 pub(crate) fn build_date(year: i32, month: u8, day: u8) -> Result<Date, TemporalError> {
     let m = time::Month::try_from(month).map_err(|_| TemporalError::InvalidDate {

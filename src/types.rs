@@ -34,16 +34,6 @@ impl TemporalExpr {
             TemporalExpr::Duration(du) => du.to_xsd(),
         }
     }
-
-    /// Human-readable kind name, used in `TypeMismatch` error messages.
-    pub(crate) fn kind(&self) -> &'static str {
-        match self {
-            TemporalExpr::Date(_) => "Date",
-            TemporalExpr::Time(_) => "Time",
-            TemporalExpr::DateTime(_) => "DateTime",
-            TemporalExpr::Duration(_) => "Duration",
-        }
-    }
 }
 
 /// A calendar date, always normalised to (year, month, day).

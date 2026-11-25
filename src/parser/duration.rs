@@ -22,7 +22,7 @@ fn component(input: &str) -> IResult<&str, (u32, String)> {
 }
 
 /// Parse a bare duration expression (§4.5, §6.1). Public so the Dolfin compiler
-/// can parse bare duration terms that appear in arithmetic position.
+/// can parse bare duration terms.
 pub fn parse_duration(input: &str) -> Result<Duration, TemporalError> {
     match try_duration(input.trim()) {
         Some(res) => res,
