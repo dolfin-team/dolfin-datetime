@@ -6,7 +6,7 @@
 //! unknown-month), and hand-written control flow yields precise
 //! `TemporalError`s that a combinator's opaque error would bury.
 
-use crate::context::{DateField, TemporalContext};
+use crate::context::{DateField, TemporalContext, ISO, ISO_YEAR_DIGITS};
 use crate::error::TemporalError;
 use crate::types::Date;
 
@@ -164,6 +164,13 @@ fn resolve_order(
             });
         }
         return Ok(mask_order);
+    }
+
+    // Unmasked ISO: a 4-digit leading field is the year, whatever the @locale.
+    if value_sep == ISO.separator
+        && input.split(ISO.separator).next().is_some_and(|y| y.trim().len() == ISO_YEAR_DIGITS)
+    {
+        return Ok(ISO.order);
     }
 
     if let Some(locale) = ctx.locale {

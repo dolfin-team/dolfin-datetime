@@ -73,3 +73,27 @@ fn inline_mask_beats_locale() {
     let ctx = locale([DateField::Month, DateField::Day, DateField::Year], '/');
     assert_eq!(date_xsd("01/06/2026 as d/m/y", &ctx), "2026-06-01");
 }
+
+#[test]
+fn iso_date_needs_no_mask() {
+    let ctx = TemporalContext::strict();
+    assert_eq!(date_xsd("2008-01-01", &ctx), "2008-01-01");
+    match parse_temporal("2008-01-01 10:00", &ctx).unwrap() {
+        TemporalExpr::DateTime(d) => assert_eq!(d.to_xsd(), "2008-01-01T10:00:00"),
+        other => panic!("expected DateTime, got {other:?}"),
+    }
+}
+
+#[test]
+fn iso_date_beats_slash_locale() {
+    let ctx = locale([DateField::Day, DateField::Month, DateField::Year], '/');
+    assert_eq!(date_xsd("2008-01-01", &ctx), "2008-01-01");
+}
+
+#[test]
+fn iso_date_beats_dash_locale() {
+    let ctx = locale([DateField::Day, DateField::Month, DateField::Year], '-');
+    assert_eq!(date_xsd("2008-01-01", &ctx), "2008-01-01");
+    // A value not year-first still follows the locale: d-m-y.
+    assert_eq!(date_xsd("08-01-2001", &ctx), "2001-01-08");
+}

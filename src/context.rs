@@ -26,6 +26,14 @@ pub struct DateLocale {
     pub separator: char,
 }
 
+/// ISO 8601 calendar date: year-month-day, `-` separated.
+pub const ISO: DateLocale = DateLocale {
+    order: [DateField::Year, DateField::Month, DateField::Day],
+    separator: '-',
+};
+/// A leading numeric-date field of this many digits can only be the year.
+pub const ISO_YEAR_DIGITS: usize = 4;
+
 /// A file-level timezone default.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
