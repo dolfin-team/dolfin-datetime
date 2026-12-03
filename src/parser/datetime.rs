@@ -68,7 +68,7 @@ pub(crate) fn try_datetime(
 }
 
 /// Seconds from 1970-01-01T00:00 to this wall-clock date and time.
-fn local_secs(date: Date, time: Time) -> i64 {
+pub(crate) fn local_secs(date: Date, time: Time) -> i64 {
     let days = time::Month::try_from(date.month)
         .and_then(|m| time::Date::from_calendar_date(date.year, m, date.day))
         .map(|d| i64::from(d.to_julian_day()) - 2_440_588) // Julian day of 1970-01-01

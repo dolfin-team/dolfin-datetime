@@ -1,7 +1,7 @@
 //! Top-level `parse_temporal` dispatcher (§3.1, §5).
 
 pub(crate) mod date;
-mod datetime;
+pub(crate) mod datetime;
 pub mod duration;
 pub(crate) mod time;
 

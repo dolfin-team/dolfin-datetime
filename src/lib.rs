@@ -23,10 +23,12 @@ mod parser;
 mod serial;
 mod timezone;
 mod types;
+mod xsd_order;
 
 pub use context::{parse_locale_order, DateField, DateLocale, TemporalContext, Timezone};
 pub use error::TemporalError;
 pub use parser::duration::parse_duration;
 pub use parser::parse_temporal;
 pub use timezone::{resolve_abbrev, resolve_named};
+pub use xsd_order::xsd_partial_cmp;
 pub use types::{Date, DateTime, Duration, Time, TemporalExpr, UtcOffset};
