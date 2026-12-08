@@ -14,15 +14,69 @@ pub enum TemporalExpr {
     Duration(Duration),
 }
 
+/// Which of the four temporal types an expression is: the one classifier,
+/// shared by rowl's `resolve_temporal` and `dolfin-form-ir`'s default resolver.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TemporalKind {
+    Date,
+    Time,
+    DateTime,
+    Duration,
+}
+
+impl TemporalKind {
+    pub const ALL: [TemporalKind; 4] =
+        [TemporalKind::Date, TemporalKind::Time, TemporalKind::DateTime, TemporalKind::Duration];
+
+    /// The Dolfin constructor keyword (`date_time(...)`).
+    pub fn keyword(self) -> &'static str {
+        match self {
+            TemporalKind::Date => "date",
+            TemporalKind::Time => "time",
+            TemporalKind::DateTime => "date_time",
+            TemporalKind::Duration => "duration",
+        }
+    }
+
+    /// The `xsd:` local name (`dateTime`).
+    pub fn xsd_local(self) -> &'static str {
+        match self {
+            TemporalKind::Date => "date",
+            TemporalKind::Time => "time",
+            TemporalKind::DateTime => "dateTime",
+            TemporalKind::Duration => "duration",
+        }
+    }
+
+    /// Why a value of kind `got` does not fit a `self(...)` literal.
+    pub fn mismatch(self, got: TemporalKind) -> String {
+        format!("{}(...) declared but value parses as a {}", self.keyword(), got.keyword())
+    }
+
+    /// The compact XSD type name (`xsd:dateTime`).
+    pub fn xsd_type(self) -> &'static str {
+        match self {
+            TemporalKind::Date => "xsd:date",
+            TemporalKind::Time => "xsd:time",
+            TemporalKind::DateTime => "xsd:dateTime",
+            TemporalKind::Duration => "xsd:duration",
+        }
+    }
+}
+
 impl TemporalExpr {
+    pub fn kind(&self) -> TemporalKind {
+        match self {
+            TemporalExpr::Date(_) => TemporalKind::Date,
+            TemporalExpr::Time(_) => TemporalKind::Time,
+            TemporalExpr::DateTime(_) => TemporalKind::DateTime,
+            TemporalExpr::Duration(_) => TemporalKind::Duration,
+        }
+    }
+
     /// The XSD type name, e.g. `"xsd:date"`. Handy for Turtle serialisation.
     pub fn xsd_type(&self) -> &'static str {
-        match self {
-            TemporalExpr::Date(_) => "xsd:date",
-            TemporalExpr::Time(_) => "xsd:time",
-            TemporalExpr::DateTime(_) => "xsd:dateTime",
-            TemporalExpr::Duration(_) => "xsd:duration",
-        }
+        self.kind().xsd_type()
     }
 
     /// The lexical value to embed in a Turtle typed literal.

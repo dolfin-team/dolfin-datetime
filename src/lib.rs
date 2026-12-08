@@ -31,4 +31,4 @@ pub use parser::duration::parse_duration;
 pub use parser::parse_temporal;
 pub use timezone::{resolve_abbrev, resolve_named};
 pub use xsd_order::xsd_partial_cmp;
-pub use types::{Date, DateTime, Duration, Time, TemporalExpr, UtcOffset};
+pub use types::{Date, DateTime, Duration, TemporalExpr, TemporalKind, Time, UtcOffset};
