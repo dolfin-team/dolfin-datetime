@@ -15,7 +15,13 @@
 //! ```
 //!
 //! Bare duration terms are parsed by [`parse_duration`]. Temporal arithmetic
-//! (§6 of the spec) is not implemented.
+//! (§6 of the spec) is not implemented in this crate. Rules get it through
+//! retox: a `?m = …` line lowers `date ± duration`, `date - date` and
+//! `duration ± duration` (with `now()` as a `date_time`) to the temporal
+//! `math:sum` / `math:difference`, which do calendar arithmetic on the
+//! `xsd:duration` this crate emits. Still missing: arithmetic in fact values
+//! (constant folding of temporal literals), on `time` values, and `*` / `/`
+//! on durations.
 
 mod context;
 mod error;
